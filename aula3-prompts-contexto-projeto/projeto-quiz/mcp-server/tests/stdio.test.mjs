@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -62,13 +63,17 @@ test('stdio publica duas ferramentas e apresenta só a pergunta pedida', limite,
     assert.equal(tool.inputSchema.additionalProperties, false);
   }
 
+  const banco = new URL('../../data/perguntas.json', import.meta.url);
+  const [, segundaPergunta] = JSON.parse(readFileSync(banco, 'utf8'));
   const resultado = await requisitar('tools/call', {
-    name: 'apresentar_pergunta', arguments: { numero: 1 },
+    name: 'apresentar_pergunta', arguments: { numero: 2 },
   });
   assert.notEqual(resultado.isError, true);
-  assert.deepEqual(Object.keys(resultado.structuredContent).sort(), ['alternativas', 'enunciado', 'numero']);
-  assert.deepEqual(Object.keys(resultado.structuredContent.alternativas), ['A', 'B', 'C', 'D']);
-  assert.equal(resultado.structuredContent.numero, 1);
+  assert.deepEqual(resultado.structuredContent, {
+    numero: 2,
+    enunciado: segundaPergunta.enunciado,
+    alternativas: segundaPergunta.alternativas,
+  });
   assert.deepEqual(JSON.parse(resultado.content[0].text), resultado.structuredContent);
 });
 

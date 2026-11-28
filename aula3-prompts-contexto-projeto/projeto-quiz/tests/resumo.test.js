@@ -24,6 +24,7 @@ test('Mostra os acertos ao terminar o quiz', () => {
 
   // Então o resumo mostra os três acertos.
   assert.match(saida, /Resultado: 3 de 3 acertos\./);
+  assert.doesNotMatch(saida, /^Para revisar:/m);
 });
 
 test('Indica quais perguntas preciso revisar', () => {
@@ -46,6 +47,8 @@ test('Mostra o resultado parcial sem contar perguntas não respondidas', () => {
   const saida = jogar(respostas);
 
   // Então vejo duas respostas avaliadas, uma pendente e só a segunda para revisar.
+  assert.match(saida, /Escolha uma das alternativas da pergunta\./);
   assert.match(saida, /Resultado parcial: 1 de 2 acertos\. 1 sem resposta\./);
+  assert.doesNotMatch(saida, /^Resultado:/m);
   assert.match(saida, /Para revisar: 2\./);
 });
