@@ -70,11 +70,15 @@ async function executarQuiz() {
     terminal.close();
   }
 
-  if (indice === perguntas.length) {
-    console.log(`Resultado: ${acertos} de ${perguntas.length} acertos.`);
-    if (perguntasParaRevisar.length > 0) {
-      console.log(`Para revisar: ${perguntasParaRevisar.join(', ')}.`);
-    }
+  const semResposta = perguntas.length - indice;
+  if (semResposta === 0) {
+    console.log(`Resultado: ${acertos} de ${indice} acertos.`);
+  } else {
+    console.log(`Resultado parcial: ${acertos} de ${indice} acertos. ${semResposta} sem resposta.`);
+  }
+
+  if (perguntasParaRevisar.length > 0) {
+    console.log(`Para revisar: ${perguntasParaRevisar.join(', ')}.`);
   }
 }
 
