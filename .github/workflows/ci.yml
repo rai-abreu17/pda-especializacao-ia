@@ -1,0 +1,55 @@
+name: Quiz CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    name: Quiz - ${{ matrix.gate.nome }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        gate:
+          - nome: Lint
+            comando: npm run lint
+          - nome: Type check
+            comando: npm run typecheck
+          - nome: Build
+            comando: npm run build
+          - nome: Test
+            comando: npm test
+          - nome: Dependency audit
+            comando: npm audit --audit-level=high
+    defaults:
+      run:
+        working-directory: aula3-prompts-contexto-projeto/projeto-quiz
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            aula3-prompts-contexto-projeto/projeto-quiz/package-lock.json
+            aula3-prompts-contexto-projeto/projeto-quiz/mcp-server/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix mcp-server --ignore-scripts
+      - run: ${{ matrix.gate.comando }}
+      - if: matrix.gate.nome == 'Dependency audit'
+        run: npm audit --prefix mcp-server --audit-level=high
+
+  dependency-review:
+    name: Quiz - Dependency review
+    if: github.event_name == 'pull_request' && !github.event.repository.fork
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
