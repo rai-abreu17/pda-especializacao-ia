@@ -58,3 +58,19 @@ Uso [AGENTS.md](AGENTS.md) como fonte das regras de projeto e mantenho [CLAUDE.m
 Uso [gerar-pergunta-quiz](.claude/skills/gerar-pergunta-quiz/SKILL.md) para criar ou revisar rascunhos de questões do meu banco. Posso compartilhar a pasta completa em `.claude/skills/` de outro projeto que use o mesmo formato e abrir uma nova sessão na raiz. A descrição ajuda o agente a selecionar a skill, o corpo orienta o trabalho e eu deixo o formato e os exemplos em [reference.md](.claude/skills/gerar-pergunta-quiz/reference.md), para consulta sob demanda. [Slides Aula 5], slides 21–24 e 29–35. [Documentação de skills do Claude Code](https://code.claude.com/docs/en/skills).
 
 Mantenho o [Napkin](.claude/napkin.md) como memória de falhas reproduzidas e de correções que quero lembrar. Consulto esse histórico quando ele ajuda na tarefa. Registro meus ensaios e os resultados no [relatório da Semana 3](VALIDACAO-SEMANA-3.md). [Napkin](https://github.com/blader/napkin).
+
+## Como uso o MCP no meu quiz
+
+Na raiz do quiz, instalo as dependências fixadas e verifico os testes.
+
+```text
+npm ci --prefix mcp-server --ignore-scripts
+npm run build --prefix mcp-server
+node --test
+```
+
+Abro o Claude Code na raiz do quiz para revisar e aprovar o servidor `quiz` da configuração `.mcp.json`. Confiro `/mcp` e peço “Mostre a primeira pergunta do meu quiz”. Depois respondo com a letra da minha escolha. Para abrir uma sessão que use só este servidor MCP, rodo `claude --strict-mcp-config --mcp-config ./.mcp.json` na mesma pasta. Posso usar a skill [praticar-quiz](.claude/skills/praticar-quiz/SKILL.md) para orientar esse fluxo.
+
+Uso duas ferramentas de leitura. A primeira mostra apenas o enunciado e as alternativas da pergunta escolhida. A segunda usa a mesma correção do quiz de terminal e retorna resultado, explicação e fonte.
+
+Registrei o que o servidor pode fazer na [decisão de escopo](DECISAO-ESCOPO.md), o que observei no Claude Code nas [evidências da Semana 4](EVIDENCIAS.md) e o que aconteceu com entradas inválidas no [registro de validação](LOG-INJECTION-TEMPLATE.md).
