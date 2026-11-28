@@ -1,0 +1,38 @@
+[
+  {
+    "enunciado": "Quais são os três componentes de um prompt segundo o livro?",
+    "alternativas": {
+      "A": "Título, modelo e quantidade de tokens",
+      "B": "Instrução, resposta esperada e contexto",
+      "C": "Ferramentas, memória e histórico",
+      "D": "Exemplo, pesquisa e revisão"
+    },
+    "gabarito": "B",
+    "explicacao": "A instrução diz o que fazer, a resposta esperada indica o que deve voltar e o contexto dá as informações para a tarefa.",
+    "fonte": "[PDF Prompt], p. 48."
+  },
+  {
+    "enunciado": "Onde registrar uma regra do projeto para ela estar disponível em uma nova sessão?",
+    "alternativas": {
+      "A": "Na última mensagem da sessão anterior",
+      "B": "No título da conversa",
+      "C": "No arquivo CLAUDE.md do projeto",
+      "D": "Em um resultado de busca"
+    },
+    "gabarito": "C",
+    "explicacao": "Os slides mostram que a regra escrita no arquivo do projeto fica disponível na nova sessão.",
+    "fonte": "[Slides Context], slides 33–35."
+  },
+  {
+    "enunciado": "Como um subagente ajuda quando uma tarefa exige explorar muitos arquivos?",
+    "alternativas": {
+      "A": "Aumenta a capacidade da janela do agente principal",
+      "B": "Copia todo o histórico da exploração para a conversa principal",
+      "C": "Salva automaticamente as regras em um arquivo do projeto",
+      "D": "Faz a exploração em contexto próprio e devolve o resultado"
+    },
+    "gabarito": "D",
+    "explicacao": "A exploração fica no contexto do subagente, e o agente principal recebe o resultado.",
+    "fonte": "[Vídeo], 00:02:00, Sub-agents em Ação."
+  }
+]
