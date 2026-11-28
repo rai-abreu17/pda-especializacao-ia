@@ -26,6 +26,7 @@ async function executarQuiz() {
     prompt: 'Sua resposta: ',
   });
   let indice = 0;
+  let acertos = 0;
 
   function mostrarPergunta() {
     const { enunciado, alternativas } = perguntas[indice];
@@ -52,6 +53,9 @@ async function executarQuiz() {
       const mensagem = resultado.correta ? 'Acertou!' : `A resposta é ${pergunta.gabarito}.`;
       console.log(`${mensagem} ${resultado.explicacao} ${pergunta.fonte}`);
 
+      if (resultado.correta) {
+        acertos++;
+      }
       indice++;
       if (indice === perguntas.length) {
         break;
@@ -61,6 +65,10 @@ async function executarQuiz() {
     }
   } finally {
     terminal.close();
+  }
+
+  if (indice === perguntas.length) {
+    console.log(`Resultado: ${acertos} de ${perguntas.length} acertos.`);
   }
 }
 
