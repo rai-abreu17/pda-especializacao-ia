@@ -27,6 +27,7 @@ async function executarQuiz() {
   });
   let indice = 0;
   let acertos = 0;
+  const perguntasParaRevisar = [];
 
   function mostrarPergunta() {
     const { enunciado, alternativas } = perguntas[indice];
@@ -55,6 +56,8 @@ async function executarQuiz() {
 
       if (resultado.correta) {
         acertos++;
+      } else {
+        perguntasParaRevisar.push(indice + 1);
       }
       indice++;
       if (indice === perguntas.length) {
@@ -69,6 +72,9 @@ async function executarQuiz() {
 
   if (indice === perguntas.length) {
     console.log(`Resultado: ${acertos} de ${perguntas.length} acertos.`);
+    if (perguntasParaRevisar.length > 0) {
+      console.log(`Para revisar: ${perguntasParaRevisar.join(', ')}.`);
+    }
   }
 }
 
