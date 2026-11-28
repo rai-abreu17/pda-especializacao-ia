@@ -68,4 +68,4 @@ Na captura inicial local de `/context`, observei cerca de 6,1 mil tokens em uso 
 
 ## Status da entrega
 
-Concluí os quatro ensaios de seleção e confirmei o carregamento sob demanda. Mantive pendentes a comparação do comportamento com e sem a regra permanente, a medição de `/context` antes e depois, a publicação da Semana 3 no GitHub e o formulário. [Atividade: ENTREGAVEL.md], linhas 51–80.
+Concluí os quatro ensaios de seleção e confirmei o carregamento sob demanda. Publiquei os arquivos da Semana 3 na branch `feat/onboarding-quiz-aula5` do meu fork. Mantive pendentes a comparação do comportamento com e sem a regra permanente, a medição de `/context` antes e depois e o envio do formulário. [Atividade: ENTREGAVEL.md], linhas 51–80.
