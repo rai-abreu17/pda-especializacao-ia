@@ -20,7 +20,11 @@ test('diferencia uma alternativa errada de uma entrada inválida', () => {
 });
 
 test('aceita a letra da alternativa em minúscula', () => {
-  assert.deepEqual(conferirResposta(pergunta, 'b'), conferirResposta(pergunta, 'B'));
+  assert.deepEqual(conferirResposta(pergunta, 'b'), {
+    valida: true,
+    correta: true,
+    explicacao: pergunta.explicacao,
+  });
 });
 
 test('orienta o aluno quando a alternativa não existe', () => {

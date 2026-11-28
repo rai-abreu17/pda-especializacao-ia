@@ -13,6 +13,11 @@ const alternativa = z.enum(['A', 'B', 'C', 'D', 'a', 'b', 'c', 'd'])
 
 const leituraLocal = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
 
+/**
+ * @template {Record<string, unknown>} Dados
+ * @param {Dados} dados
+ * @returns {{ content: [{ type: 'text', text: string }], structuredContent: Dados }}
+ */
 function resposta(dados) {
   return {
     content: [{ type: 'text', text: JSON.stringify(dados) }],

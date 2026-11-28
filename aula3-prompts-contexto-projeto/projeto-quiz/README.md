@@ -74,3 +74,15 @@ Abro o Claude Code na raiz do quiz para revisar e aprovar o servidor `quiz` da c
 Uso duas ferramentas de leitura. A primeira mostra apenas o enunciado e as alternativas da pergunta escolhida. A segunda usa a mesma correção do quiz de terminal e retorna resultado, explicação e fonte.
 
 Registrei o que o servidor pode fazer na [decisão de escopo](DECISAO-ESCOPO.md), o que observei no Claude Code nas [evidências da Semana 4](EVIDENCIAS.md) e o que aconteceu com entradas inválidas no [registro de validação](LOG-INJECTION-TEMPLATE.md).
+
+## Como verifico as mudanças no quiz
+
+Uso Node.js 22.13 ou mais recente. Instalo as dependências do quiz e do MCP, depois rodo os quatro gates.
+
+```text
+npm ci --ignore-scripts
+npm ci --prefix mcp-server --ignore-scripts
+npm run verify
+```
+
+Depois do build, posso jogar com `node dist/src/quiz.js`. Ao terminar ou interromper a sessão, vejo o placar e os números das questões que errei. Consultei os [cenários BDD](CENARIOS-BDD.md) para definir esse comportamento e registrei os resultados na [entrega da Aula 15](ENTREGA-AULA15.md).

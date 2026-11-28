@@ -1,5 +1,18 @@
 const { createInterface } = require('node:readline');
 
+/**
+ * @typedef {object} Pergunta
+ * @property {string} enunciado
+ * @property {{ A: string, B: string, C: string, D: string }} alternativas
+ * @property {string} gabarito
+ * @property {string} explicacao
+ * @property {string} fonte
+ */
+
+/**
+ * @param {Pergunta} pergunta
+ * @param {unknown} alternativa
+ */
 function conferirResposta(pergunta, alternativa) {
   const letra = typeof alternativa === 'string' ? alternativa.trim().toUpperCase() : '';
 
@@ -19,6 +32,7 @@ function conferirResposta(pergunta, alternativa) {
 }
 
 async function executarQuiz() {
+  /** @type {Pergunta[]} */
   const perguntas = require('../data/perguntas.json');
   const terminal = createInterface({
     input: process.stdin,

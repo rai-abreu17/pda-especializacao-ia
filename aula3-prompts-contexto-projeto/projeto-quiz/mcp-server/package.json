@@ -12,7 +12,7 @@
     "build": "node --check server.mjs && node --check ferramentas.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "2.1.0",
-    "zod": "4.2.0"
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
   }
 }
