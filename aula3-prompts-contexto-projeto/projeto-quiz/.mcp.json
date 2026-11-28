@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "quiz": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp-server/server.mjs"]
+    }
+  }
+}

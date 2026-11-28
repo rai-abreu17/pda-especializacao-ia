@@ -1,0 +1,74 @@
+const { createInterface } = require('node:readline');
+
+function conferirResposta(pergunta, alternativa) {
+  const letra = typeof alternativa === 'string' ? alternativa.trim().toUpperCase() : '';
+
+  if (!Object.hasOwn(pergunta.alternativas, letra)) {
+    return {
+      valida: false,
+      correta: false,
+      explicacao: 'Escolha uma das alternativas da pergunta.',
+    };
+  }
+
+  return {
+    valida: true,
+    correta: letra === pergunta.gabarito,
+    explicacao: pergunta.explicacao,
+  };
+}
+
+async function executarQuiz() {
+  const perguntas = require('../data/perguntas.json');
+  const terminal = createInterface({
+    input: process.stdin,
+    output: process.stdout,
+    prompt: 'Sua resposta: ',
+  });
+  let indice = 0;
+
+  function mostrarPergunta() {
+    const { enunciado, alternativas } = perguntas[indice];
+    console.log(`\n${indice + 1}. ${enunciado}`);
+    for (const [letra, texto] of Object.entries(alternativas)) {
+      console.log(`  ${letra}) ${texto}`);
+    }
+    terminal.prompt();
+  }
+
+  try {
+    mostrarPergunta();
+
+    for await (const alternativa of terminal) {
+      const pergunta = perguntas[indice];
+      const resultado = conferirResposta(pergunta, alternativa);
+
+      if (!resultado.valida) {
+        console.log(resultado.explicacao);
+        terminal.prompt();
+        continue;
+      }
+
+      const mensagem = resultado.correta ? 'Acertou!' : `A resposta é ${pergunta.gabarito}.`;
+      console.log(`${mensagem} ${resultado.explicacao} ${pergunta.fonte}`);
+
+      indice++;
+      if (indice === perguntas.length) {
+        break;
+      }
+
+      mostrarPergunta();
+    }
+  } finally {
+    terminal.close();
+  }
+}
+
+if (require.main === module) {
+  executarQuiz().catch((erro) => {
+    console.error(erro.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { conferirResposta };
