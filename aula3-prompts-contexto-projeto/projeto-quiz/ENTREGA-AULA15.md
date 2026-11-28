@@ -55,6 +55,14 @@ O build gera o quiz de terminal e o banco em `dist/`. Posso rodar a versão gera
 
 A primeira auditoria encontrou alertas altos no SDK do MCP e no Zod. Atualizei o SDK de 2.1.0 para 2.4.0 e o Zod de 4.2.0 para 4.6.7. Reexecutei os quatro gates, com dez testes aprovados, e obtive `found 0 vulnerabilities` nas duas auditorias. Também executei o quiz gerado e vi o placar de três acertos.
 
+## Como comprovei o bloqueio no GitHub
+
+O [primeiro CI](https://github.com/rai-abreu17/pda-especializacao-ia/actions/runs/46185306472) passou nos cinco checks da branch. Ativei o [ruleset Quality gates do quiz](https://github.com/rai-abreu17/pda-especializacao-ia/rules/28306927) em `main`. Ele exige PR e os checks de lint, tipos, build, testes e auditoria do GitHub Actions.
+
+No [PR #5](https://github.com/rai-abreu17/pda-especializacao-ia/pull/5), alterei temporariamente a expectativa do placar de três para quatro acertos no commit `d256418`. O [job Quiz - Test](https://github.com/rai-abreu17/pda-especializacao-ia/actions/runs/46185497018/job/141104352306) falhou. Confirmei que o GitHub devolveu `mergeStateStatus: BLOCKED` e que o botão de merge estava desativado. Guardei a [captura do bloqueio](evidencias/merge-bloqueado-aula15.jpeg) e restaurei a expectativa correta.
+
+A revisão diferencial de dependências também falhou nessa primeira execução do PR, com HTTP 403. Confirmei que a API do GitHub documenta esse comportamento em forks e condicionei a revisão diferencial a repositórios independentes. Mantive `npm audit --audit-level=high` para o quiz e para o MCP em todos os pushes e PRs, como check obrigatório. [API de revisão de dependências do GitHub](https://docs.github.com/en/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits).
+
 ## O que ficou pendente
 
 A conclusão do bloco da Alura ficou sem confirmação. O envio pelo formulário fica a cargo de quem entrega a atividade.

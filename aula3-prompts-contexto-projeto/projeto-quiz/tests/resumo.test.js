@@ -23,7 +23,7 @@ test('Mostra os acertos ao terminar o quiz', () => {
   const saida = jogar(respostas);
 
   // Então o resumo mostra os três acertos.
-  assert.match(saida, /Resultado: 4 de 3 acertos\./);
+  assert.match(saida, /Resultado: 3 de 3 acertos\./);
 });
 
 test('Indica quais perguntas preciso revisar', () => {
