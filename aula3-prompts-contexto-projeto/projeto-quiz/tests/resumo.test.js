@@ -37,3 +37,15 @@ test('Indica quais perguntas preciso revisar', () => {
   assert.match(saida, /Resultado: 1 de 3 acertos\./);
   assert.match(saida, /Para revisar: 1, 3\./);
 });
+
+test('Mostra o resultado parcial sem contar perguntas não respondidas', () => {
+  // Dado o quiz, com uma primeira tentativa inválida.
+  const respostas = ['Z', 'b', 'A'];
+
+  // Quando acerto a primeira, erro a segunda e encerro antes da terceira.
+  const saida = jogar(respostas);
+
+  // Então vejo duas respostas avaliadas, uma pendente e só a segunda para revisar.
+  assert.match(saida, /Resultado parcial: 1 de 2 acertos\. 1 sem resposta\./);
+  assert.match(saida, /Para revisar: 2\./);
+});
